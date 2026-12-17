@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plateforme de sensibilisation à l’autisme et de repérage précoce</title>
+
+  <!-- Google Fonts: Cairo & Tajawal for crisp, modern Arabic academic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            tealBrand: '#0D9488',
+            amberBrand: '#D97706',
+            indigoBrand: '#4F46E5',
+            canvas: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography and calm neuro-friendly styling */
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Smooth transitions without distracting or flashing effects */
+    .smooth-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .smooth-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Custom range slider for calm tactile control */
+    input[type="range"] {
+      accent-color: #0D9488;
+      cursor: pointer;
+    }
+
+    /* Respect user's reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Active nav link styling */
+    .nav-link.active {
+      background-color: #0D9488;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Sensory overload safe blur/contrast class (strictly no flashing) */
+    .sensory-blur-1 { filter: blur(0.6px); opacity: 0.92; }
+    .sensory-blur-2 { filter: blur(1.2px); opacity: 0.85; }
+    .sensory-blur-3 { filter: blur(1.8px); opacity: 0.78; }
+  </style>
+</head>
+<body class="bg-canvas text-navy antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ==================== STICKY TOP NAVIGATION & PROGRESS BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <img src="img/logo.png" alt="شعار الرحلة التعليمية" class="w-40" />
+        <!-- Brand / Course Badge -->
+        
+
+        <!-- 6 Stations Navigation -->
+        <nav aria-label="محطات الرحلة التعليمية" class="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar">
+          <a href="index.html"  class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">0. مقدمة</a>
+          <a href="#station-1" data-section="station-1" class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">1. الطيف</a>
+          <a href="#station-2-3" data-section="station-2-3" class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">2-3. الدماغ والحواس</a>
+          <a href="#station-4" data-section="station-4" class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">4. الصعوبات</a>
+          <a href="#station-5" data-section="station-5" class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">5. القسم الدامج</a>
+          <a href="#station-6" data-section="station-6" class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">6. العلم والخرافة</a>
+          <a href="#summary" data-section="summary" class="nav-link px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-colors">الخلاصة</a>
+        </nav>
+
+        <!-- Progress Pill -->
+        <div class="hidden md:flex items-center gap-2 shrink-0 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+          <span class="text-xs font-semibold text-slate-600">التقدم:</span>
+          <span id="progress-percent" class="text-xs font-bold text-teal-700">0%</span>
+        </div>
+      </div>
+    </div>
+    <!-- Interactive Completion Progress Bar -->
+    <div class="w-full h-1 bg-slate-100">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-l from-teal-600 to-indigo-600 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+    <!-- ==================== 1. HERO & CENTRAL PROBLEM ==================== -->
+    <section id="hero" class="relative rounded-3xl bg-navy text-white p-6 sm:p-10 lg:p-14 shadow-xl overflow-hidden">
+      <!-- Subtle architectural grid background (non-distracting) -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#94A3B8 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+      <div class="relative z-10 max-w-4xl">
+        <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 text-xs sm:text-sm text-teal-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+          <span>ماستر البيداغوجيا المبتكرة في التعليم الابتدائي — مجزوءة علوم الأعصاب</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold leading-tight tracking-tight mb-4">
+          اضطراب طيف التوحد: <span class="text-teal-400"></span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base mb-8">
+          إشراف: <strong class="text-white">ذ. هدى بالمكي</strong> &nbsp;|&nbsp; إعداد: <strong class="text-white">أيوب العتيقي</strong> و<strong class="text-white">زيد خنوس</strong> &nbsp;|&nbsp; السنة الجامعية 2026-2027
+        </p>
+
+        <!-- Highlighted Central Question -->
+        <div class="bg-slate-800/80 border-r-4 border-amber-500 rounded-2xl p-5 sm:p-6 mb-8 shadow-inner">
+          <div class="flex items-center gap-2 text-amber-400 font-heading font-bold text-sm mb-2">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+            </svg>
+            <span>السؤال المركزي للرحلة</span>
+          </div>
+          <p class="text-lg sm:text-xl font-medium text-white leading-relaxed">
+            «كيف يمكن للأستاذ، مستنيراً بعلوم الأعصاب، أن يفهم صعوبات الطفل التوحدي (التركيز، الفهم، التواصل…) وأسبابها، فيحوّل القسم العادي إلى بيئة تعلم ملائمة له في إطار التربية الدامجة؟»
+          </p>
+        </div>
+
+        <!-- Interactive Clickable Glossary Pills -->
+        <div class="mb-8">
+          <p class="text-xs text-slate-400 mb-3 font-medium">اضغط على المصطلح لاستكشاف تعريفه المنهجي:</p>
+          <div class="flex flex-wrap gap-2.5" id="glossary-pills">
+            <button type="button" data-term="problematique" class="glossary-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-600/30 border border-white/20 text-sm font-medium transition-colors flex items-center gap-2">
+              <span>الإشكالية</span>
+              <span dir="ltr" class="text-xs text-teal-300 font-mono">(problématique)</span>
+            </button>
+            <button type="button" data-term="inclusive" class="glossary-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-600/30 border border-white/20 text-sm font-medium transition-colors flex items-center gap-2">
+              <span>التربية الدامجة</span>
+              <span dir="ltr" class="text-xs text-teal-300 font-mono">(éducation inclusive)</span>
+            </button>
+            <button type="button" data-term="resources" class="glossary-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-600/30 border border-white/20 text-sm font-medium transition-colors flex items-center gap-2">
+              <span>قاعة الموارد</span>
+              <span dir="ltr" class="text-xs text-teal-300 font-mono">(salle de ressources)</span>
+            </button>
+          </div>
+          <!-- Dynamic Glossary Display Card -->
+          <div id="glossary-display" class="hidden mt-4 bg-white/10 border border-teal-400/40 rounded-xl p-4 text-sm text-slate-100 leading-relaxed"></div>
+        </div>
+
+        <!-- 6-Station Visual Roadmap Strip -->
+        <div class="pt-6 border-t border-white/15">
+          <p class="text-xs text-slate-400 mb-3 font-semibold">خطة العرض: ستّ محطات في رحلة واحدة</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <a href="#station-1" class="group bg-white/5 hover:bg-teal-600/25 border border-white/10 hover:border-teal-400/50 rounded-xl p-3 transition-all">
+              <span class="text-xs font-bold text-teal-400 block mb-1">01</span>
+              <span class="text-xs sm:text-sm font-semibold text-white group-hover:text-teal-200 block">طيفٌ واحد وألوان كثيرة</span>
+            </a>
+            <a href="#station-2-3" class="group bg-white/5 hover:bg-teal-600/25 border border-white/10 hover:border-teal-400/50 rounded-xl p-3 transition-all">
+              <span class="text-xs font-bold text-teal-400 block mb-1">02</span>
+              <span class="text-xs sm:text-sm font-semibold text-white group-hover:text-teal-200 block">دماغٌ بأسلاكٍ مختلفة</span>
+            </a>
+            <a href="#station-2-3" class="group bg-white/5 hover:bg-teal-600/25 border border-white/10 hover:border-teal-400/50 rounded-xl p-3 transition-all">
+              <span class="text-xs font-bold text-teal-400 block mb-1">03</span>
+              <span class="text-xs sm:text-sm font-semibold text-white group-hover:text-teal-200 block">عقلٌ يُدرك العالم بطريقته</span>
+            </a>
+            <a href="#station-4" class="group bg-white/5 hover:bg-teal-600/25 border border-white/10 hover:border-teal-400/50 rounded-xl p-3 transition-all">
+              <span class="text-xs font-bold text-teal-400 block mb-1">04</span>
+              <span class="text-xs sm:text-sm font-semibold text-white group-hover:text-teal-200 block">لماذا يتعثّر في التعلّم؟</span>
+            </a>
+            <a href="#station-5" class="group bg-white/5 hover:bg-teal-600/25 border border-white/10 hover:border-teal-400/50 rounded-xl p-3 transition-all">
+              <span class="text-xs font-bold text-teal-400 block mb-1">05</span>
+              <span class="text-xs sm:text-sm font-semibold text-white group-hover:text-teal-200 block">من المختبر إلى السبورة</span>
+            </a>
+            <a href="#station-6" class="group bg-white/5 hover:bg-teal-600/25 border border-white/10 hover:border-teal-400/50 rounded-xl p-3 transition-all">
+              <span class="text-xs font-bold text-teal-400 block mb-1">06</span>
+              <span class="text-xs sm:text-sm font-semibold text-white group-hover:text-teal-200 block">التوحد بين العلم والخرافة</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STATION 1: SPECTRUM & MINDSET ==================== -->
+    <section id="station-1" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">المحطة 01</span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">التوحد: طيفٌ واحد وألوانٌ كثيرة</h2>
+          <p dir="ltr" class="text-sm text-slate-500 font-medium mt-1">L'autisme : un spectre, mille visages</p>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          نستكشف هنا التعريف العلمي الدقيق، لماذا نسميه «طيفاً» متعدد الأبعاد، وكيف ننتقل من لغة الأحكام إلى لغة الدعم.
+        </p>
+      </div>
+
+      <!-- Scientific Definition Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-lg font-heading font-bold text-navy">التعريف العلمي وفق المراجع الرسمية</h3>
+            <span dir="ltr" class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200">DSM-5 & ICD-11 (6A02)</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+            اضطراب طيف التوحد هو <strong>اضطراب نمائي عصبي</strong> يظهر في الطفولة المبكرة ويقوم على <strong>مجالين أساسيين</strong>:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-4">
+              <h4 class="font-heading font-bold text-teal-900 text-sm mb-1.5">1. التواصل والتفاعل الاجتماعي</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                عجز مستمر في بدء التفاعل الاجتماعي التبادلي والحفاظ عليه، وفي فهم الإشارات غير اللفظية والعلاقات الاجتماعية في سياقات متعددة.
+              </p>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+              <h4 class="font-heading font-bold text-indigo-900 text-sm mb-1.5">2. السلوكيات والاهتمامات المقيدة والمتكررة</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                بمظهرين على الأقل من أربعة: حركات نمطية، التمسك الشديد بالروتين، اهتمامات خاصة عميقة ومقيدة، أو فرط/نقص الاستجابة الحسية.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Reality Callout -->
+        <div class="bg-gradient-to-br from-teal-700 to-navy text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-teal-300 block mb-2">حقيقة ميدانية</span>
+            <p class="text-lg font-heading font-bold leading-snug mb-3">
+              «في كل مدرسة تقريباً أطفال على الطيف، مشخّصون أو لا.»
+            </p>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              تتراوح مستويات الدعم من المستوى 1 (دعم بسيط) إلى المستوى 3 (دعم مكثف)، و<strong>المستوى يصف حاجة الطفل للدعم، لا قيمته ولا ذكاءه</strong>.
+            </p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-white/15 text-xs text-teal-200">
+            المصدر: APA (2013) &bull; منظمة الصحة العالمية (ICD-11)
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Spectrum Profile Explorer (SVG Radar) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-xl font-heading font-bold text-navy flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-teal-600"></span>
+              مُستكشف ملف الطيف (لماذا ليس خطاً مستقيماً؟)
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">
+              اختر أحد الملفات النموذجية أو حرّك المؤشرات لتلاحظ كيف يشكّل كل طفل «ملفاً فريداً» من نقاط القوة والحاجات.
+            </p>
+          </div>
+          <!-- 3 Preset Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applySpectrumPreset('amine')" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition-colors">ملف أمين (دعم 1)</button>
+            <button type="button" onclick="applySpectrumPreset('salma')" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors">ملف سلمى (حساسية عالية)</button>
+            <button type="button" onclick="applySpectrumPreset('youssef')" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">ملف يوسف (دعم تواصلي)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- SVG Radar Chart -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <svg id="spectrum-radar" viewBox="0 0 360 320" class="w-full max-w-md h-auto" role="img" aria-label="مبيان راداري لملف طيف التوحد">
+              <!-- Concentric Pentagons (Grid) -->
+              <g stroke="#CBD5E1" stroke-width="1" fill="none">
+                <polygon id="grid-100" points="180,40 294,123 250,257 110,257 66,123" />
+                <polygon id="grid-66" points="180,80 256,135 227,225 133,225 104,135" />
+                <polygon id="grid-33" points="180,120 218,148 203,192 157,192 142,148" />
+                <!-- Axes Lines -->
+                <line x1="180" y1="160" x2="180" y2="40" />
+                <line x1="180" y1="160" x2="294" y2="123" />
+                <line x1="180" y1="160" x2="250" y2="257" />
+                <line x1="180" y1="160" x2="110" y2="257" />
+                <line x1="180" y1="160" x2="66" y2="123" />
+              </g>
+              <!-- Dynamic Student Profile Polygon -->
+              <polygon id="radar-shape" points="180,80 256,135 227,225 133,225 104,135" fill="rgba(13, 148, 136, 0.25)" stroke="#0D9488" stroke-width="3" stroke-linejoin="round" />
+              <!-- Data Dots -->
+              <g id="radar-dots" fill="#0D9488"></g>
+              <!-- Axis Labels -->
+              <text x="180" y="24" text-anchor="middle" class="text-xs font-bold fill-slate-700">التواصل الاجتماعي</text>
+              <text x="305" y="120" text-anchor="start" class="text-xs font-bold fill-slate-700">المعالجة الحسية</text>
+              <text x="260" y="278" text-anchor="middle" class="text-xs font-bold fill-slate-700">التنظيم والانتقال</text>
+              <text x="100" y="278" text-anchor="middle" class="text-xs font-bold fill-slate-700">الاهتمامات الخاصة</text>
+              <text x="55" y="120" text-anchor="end" class="text-xs font-bold fill-slate-700">التعبير اللفظي</text>
+            </svg>
+            <div id="spectrum-caption" class="mt-3 text-center bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-700 w-full">
+              <strong>الخلاصة البصرية:</strong> كل طفل ملف فريد، والمستوى يصف <strong>الدعم المطلوب</strong> لا قيمة الطفل.
+            </div>
+          </div>
+
+          <!-- Manual Sliders -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="space-y-3" id="spectrum-sliders">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span>الحاجة للدعم في التواصل الاجتماعي</span>
+                  <span id="val-social" class="text-teal-700 font-mono">65%</span>
+                </div>
+                <input type="range" id="slider-social" min="15" max="100" value="65" class="w-full" oninput="updateRadarFromSliders()" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span>شدة الحساسية الحسية</span>
+                  <span id="val-sensory" class="text-teal-700 font-mono">80%</span>
+                </div>
+                <input type="range" id="slider-sensory" min="15" max="100" value="80" class="w-full" oninput="updateRadarFromSliders()" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span>الحاجة لهيكلة التنظيم والانتقال</span>
+                  <span id="val-org" class="text-teal-700 font-mono">70%</span>
+                </div>
+                <input type="range" id="slider-org" min="15" max="100" value="70" class="w-full" oninput="updateRadarFromSliders()" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span>عمق الاهتمامات الخاصة (نقطة قوة)</span>
+                  <span id="val-interest" class="text-teal-700 font-mono">90%</span>
+                </div>
+                <input type="range" id="slider-interest" min="15" max="100" value="90" class="w-full" oninput="updateRadarFromSliders()" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span>القدرة على التعبير اللفظي</span>
+                  <span id="val-verbal" class="text-teal-700 font-mono">75%</span>
+                </div>
+                <input type="range" id="slider-verbal" min="15" max="100" value="75" class="w-full" oninput="updateRadarFromSliders()" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Language & Mindset Reframer ("من الحكم إلى الدعم") -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-heading font-bold text-navy">من لغة الحكم إلى لغة الدعم (اضغط على البطاقة لتصحيح الممارسة)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Card 1 -->
+          <button type="button" onclick="toggleReframeCard(this)" class="reframe-card text-right bg-white border-2 border-amber-200 hover:border-teal-500 rounded-2xl p-6 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <div class="reframe-before">
+              <span class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full mb-3">ممارسة غير دقيقة / حكم مسبق</span>
+              <p class="text-lg font-heading font-bold text-slate-800 mb-2">«ألقاب جارحة / تلميذ عنيد أو مشاغب»</p>
+              <p class="text-xs text-slate-500">اضغط لاكتشاف البديل المهني الدامج ←</p>
+            </div>
+            <div class="reframe-after hidden">
+              <span class="inline-block text-xs font-bold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full mb-3">ممارسة مهنية دامجة ✓</span>
+              <p class="text-lg font-heading font-bold text-teal-900 mb-2">«تلميذ ذو اضطراب طيف التوحد»</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                سؤال للتأمل: هل في قسمي تلميذ أعتبره «عنيداً» وقد يكون على الطيف دون تشخيص، ويعاني بصمت من حمل حسي أو صعوبة في الفهم؟
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 2 -->
+          <button type="button" onclick="toggleReframeCard(this)" class="reframe-card text-right bg-white border-2 border-amber-200 hover:border-teal-500 rounded-2xl p-6 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <div class="reframe-before">
+              <span class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full mb-3">سؤال غير دقيق</span>
+              <p class="text-lg font-heading font-bold text-slate-800 mb-2">«ما درجة توحده؟ (خفيف أم شديد؟)»</p>
+              <p class="text-xs text-slate-500">اضغط لاكتشاف البديل المهني الدامج ←</p>
+            </div>
+            <div class="reframe-after hidden">
+              <span class="inline-block text-xs font-bold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full mb-3">ممارسة مهنية دامجة ✓</span>
+              <p class="text-lg font-heading font-bold text-teal-900 mb-2">«ما الدعم الذي يحتاجه؟»</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                بدل تصنيف الطفل في خانة جامدة، نحدد احتياجاته الدقيقة في التواصل، الحواس، والتنظيم، ونبني تكييفات ترفع استقلاليته.
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STATION 2 & 3: BRAIN & SENSORY SIMULATOR ==================== -->
+    <section id="station-2-3" class="scroll-mt-24 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full mb-2">المحطتان 02 و 03</span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">دماغٌ بأسلاكٍ مختلفة وعقلٌ يُدرك العالم بطريقته</h2>
+          <p dir="ltr" class="text-sm text-slate-500 font-medium mt-1">Un cerveau câblé autrement &amp; Penser et percevoir autrement</p>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-indigo-900">
+          مبدأ جوهري: «الطفل التوحدي يفكر بطريقة مختلفة، وذكاؤه في الغالب سليم.»
+        </div>
+      </div>
+
+      <!-- Interactive SVG Conceptual Brain Map -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="text-xl font-heading font-bold text-navy">خريطة الدماغ العصبية التفاعلية</h3>
+            <p class="text-sm text-slate-600">اضغط على أي عقدة عصبية لفهم الأساس الدماغي وتطبيقه المباشر داخل القسم.</p>
+          </div>
+          <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1 rounded-full border border-slate-300">نموذج مفهومي مبسّط للتدريس</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Conceptual SVG Brain -->
+          <div class="lg:col-span-6 flex justify-center">
+            <svg viewBox="0 0 420 300" class="w-full max-w-lg h-auto" role="img" aria-label="خريطة مفهومية مبسطة للدماغ">
+              <!-- Brain Silhouette -->
+              <path d="M110,210 C70,210 50,175 55,135 C58,95 90,65 135,55 C175,45 235,45 280,65 C330,85 355,125 350,170 C345,210 315,230 275,230 C250,230 235,245 220,255 C205,265 190,245 185,225 C160,225 135,220 110,210 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3" />
+              <!-- Subtle neural pathways -->
+              <path d="M120,130 Q200,100 285,145" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5,5" />
+              <path d="M195,180 Q240,165 285,145" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5,5" />
+              <path d="M120,130 Q160,160 195,180" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5,5" />
+
+              <!-- Node 1: Neuron & Synapse (Frontal/General) -->
+              <g class="brain-node cursor-pointer" onclick="selectBrainNode('synapse')" tabindex="0" role="button" aria-label="العصبون والمشبك">
+                <circle cx="120" cy="125" r="24" fill="#0D9488" fill-opacity="0.18" stroke="#0D9488" stroke-width="2.5" />
+                <circle cx="120" cy="125" r="8" fill="#0D9488" />
+                <text x="120" y="92" text-anchor="middle" class="text-xs font-bold fill-slate-800">1. العصبون والمشبك</text>
+              </g>
+
+              <!-- Node 2: Visual Processing (Occipital) -->
+              <g class="brain-node cursor-pointer" onclick="selectBrainNode('visual')" tabindex="0" role="button" aria-label="المعالجة البصرية">
+                <circle cx="305" cy="150" r="24" fill="#4F46E5" fill-opacity="0.18" stroke="#4F46E5" stroke-width="2.5" />
+                <circle cx="305" cy="150" r="8" fill="#4F46E5" />
+                <text x="305" y="116" text-anchor="middle" class="text-xs font-bold fill-slate-800">2. المعالجة البصرية</text>
+              </g>
+
+              <!-- Node 3: Amygdala (Limbic) -->
+              <g class="brain-node cursor-pointer" onclick="selectBrainNode('amygdala')" tabindex="0" role="button" aria-label="اللوزة الدماغية">
+                <circle cx="205" cy="185" r="24" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="2.5" />
+                <circle cx="205" cy="185" r="8" fill="#D97706" />
+                <text x="205" y="226" text-anchor="middle" class="text-xs font-bold fill-slate-800">3. اللوزة الدماغية</text>
+              </g>
+
+              <!-- Node 4: Reward & Attention System -->
+              <g class="brain-node cursor-pointer" onclick="selectBrainNode('reward')" tabindex="0" role="button" aria-label="نظام المكافأة والانتباه">
+                <circle cx="200" cy="95" r="24" fill="#0F172A" fill-opacity="0.14" stroke="#0F172A" stroke-width="2.5" />
+                <circle cx="200" cy="95" r="8" fill="#0F172A" />
+                <text x="200" y="63" text-anchor="middle" class="text-xs font-bold fill-slate-800">4. المكافأة والانتباه</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Brain Node Explanation Panel -->
+          <div class="lg:col-span-6">
+            <div id="brain-info-card" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+              <div class="flex items-center gap-2">
+                <span id="brain-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100 text-teal-800">1. العصبون والمشبك</span>
+              </div>
+              <h4 id="brain-title" class="text-lg font-heading font-bold text-navy">اختلال التوازن بين الإثارة والتثبيط</h4>
+              <p id="brain-desc" class="text-sm text-slate-700 leading-relaxed">
+                ارتفاع نسبة الإثارة العصبية مقارنة بـ«فرامل» التثبيط (نقص إنزيمي GAD65/67 وضعف العصبونات المثبطة) يجعل الشبكات العصبية «صاخبة»، فيصل كل مثير حسي بنفس القوة تقريباً.
+              </p>
+              <div class="bg-white border-r-4 border-teal-600 rounded-xl p-4">
+                <span class="text-xs font-bold text-teal-700 block mb-1">الأثر التطبيقي في القسم:</span>
+                <p id="brain-classroom" class="text-sm text-slate-800">
+                  أخفض الضجيج والمثيرات البصرية الزائدة قبل أن أطالب التلميذ بالتركيز، لأن دماغه يعالج كل صوت وضوء بقوة متساوية.
+                </p>
+              </div>
+              <p id="brain-ref" dir="ltr" class="text-xs text-slate-500 font-mono text-left">Ref: Fatemi et al. (2002); Dunn (1997)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Safe Sensory Overload Simulator (Dunn 1997) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-heading font-bold text-navy">مختبر محاكاة الحمل الحسي <span dir="ltr" class="text-sm font-normal text-slate-500">(Dunn, 1997)</span></h3>
+            <p class="text-sm text-slate-600 mt-1">
+              جرّب إنجاز مهمة صفية بسيطة بينما تتحكم في «العتبة الحسية» والمثيرات المحيطة، ثم اختبر أثر التكييف البيداغوجي.
+            </p>
+          </div>
+          <!-- Prominent Ethical/Safety Notice -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 max-w-md flex items-start gap-2">
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <span><strong>تنبيه أخلاقي:</strong> محاكاة تقريبية آمنة دون أضواء وامضة، ولا تعكس التجربة الحقيقية لكل طفل توحدي.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-5">
+            <div>
+              <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                <span>العتبة الحسية <span dir="ltr" class="text-xs font-mono text-slate-500">(Seuil sensoriel)</span></span>
+                <span id="threshold-label" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">متوسطة</span>
+              </div>
+              <input type="range" id="sensory-threshold" min="1" max="3" step="1" value="2" class="w-full" oninput="updateSensorySim()" />
+              <div class="flex justify-between text-xs text-slate-500 mt-1">
+                <span>منخفضة (حساسية عالية)</span>
+                <span>متوسطة</span>
+                <span>مرتفعة</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-navy mb-2.5">مثيرات القسم النشطة:</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs sm:text-sm cursor-pointer hover:border-teal-400">
+                  <input type="checkbox" class="stimulus-chk rounded text-teal-600" value="جرس المدرسة يرن بقوة" onchange="updateSensorySim()" />
+                  <span>🔔 جرس المدرسة</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs sm:text-sm cursor-pointer hover:border-teal-400">
+                  <input type="checkbox" class="stimulus-chk rounded text-teal-600" value="همس التلاميذ في الخلف" onchange="updateSensorySim()" />
+                  <span>🗣️ همس التلاميذ</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs sm:text-sm cursor-pointer hover:border-teal-400">
+                  <input type="checkbox" class="stimulus-chk rounded text-teal-600" value="أزيز المصباح المستمر" onchange="updateSensorySim()" />
+                  <span>💡 أزيز المصباح</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs sm:text-sm cursor-pointer hover:border-teal-400">
+                  <input type="checkbox" class="stimulus-chk rounded text-teal-600" value="حركة وأقدام في الممر" onchange="updateSensorySim()" />
+                  <span>🚶 حركة في الممر</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Cognitive Load Meter -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>مؤشر الحمل الحسي <span dir="ltr" class="font-mono text-slate-500">(Surcharge)</span></span>
+                <span id="load-percent" class="font-bold text-slate-700">20%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div id="load-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 20%;"></div>
+              </div>
+            </div>
+
+            <!-- Adaptation Button -->
+            <button type="button" onclick="applySensoryAdaptation()" class="w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <span>✨ تطبيق التكييف البيداغوجي (ركن الهدوء + تعليمات مصوّرة)</span>
+            </button>
+          </div>
+
+          <!-- Classroom Mini-Task Area -->
+          <div class="lg:col-span-7 relative bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 flex flex-col justify-between overflow-hidden">
+            <!-- Non-flashing interference tags container -->
+            <div id="interference-tags" class="flex flex-wrap gap-2 mb-3 min-h-[28px]"></div>
+
+            <!-- Task Content -->
+            <div id="sensory-task-box" class="bg-white rounded-xl p-5 border border-slate-200 transition-all duration-300">
+              <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">مهمة صفية قصيرة</span>
+              <p id="task-instruction" class="text-sm sm:text-base text-slate-800 font-medium mt-3 leading-relaxed">
+                «اقرأ التعليمة بتركيز: اختر الشكل الهندسي الذي يحتوي على <strong>ثلاثة أضلاع</strong> ولونه <strong>أخضر مائل للزرقة</strong>.»
+              </p>
+
+              <!-- Shapes Options -->
+              <div class="grid grid-cols-3 gap-3 mt-5">
+                <button type="button" onclick="checkMiniTask(false)" class="p-4 rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50 flex flex-col items-center gap-2 transition-colors">
+                  <svg class="w-10 h-10 text-amber-500" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="currentColor" /></svg>
+                  <span class="text-xs font-semibold text-slate-700">مربع</span>
+                </button>
+                <button type="button" onclick="checkMiniTask(true)" class="p-4 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 flex flex-col items-center gap-2 transition-colors">
+                  <svg class="w-10 h-10 text-teal-600" viewBox="0 0 40 40"><polygon points="20,5 36,34 4,34" fill="currentColor" /></svg>
+                  <span class="text-xs font-semibold text-slate-700">مثلث</span>
+                </button>
+                <button type="button" onclick="checkMiniTask(false)" class="p-4 rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50 flex flex-col items-center gap-2 transition-colors">
+                  <svg class="w-10 h-10 text-indigo-600" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="currentColor" /></svg>
+                  <span class="text-xs font-semibold text-slate-700">دائرة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="mini-task-feedback" class="mt-4 text-xs sm:text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-xl p-3">
+              جرّب تفعيل المثيرات وخفض العتبة الحسية لترى كيف يتشتت الانتباه، ثم اضغط على زر «تطبيق التكييف البيداغوجي».
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STATION 4: 8 LEARNING DIFFICULTIES ==================== -->
+    <section id="station-4" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-2">المحطة 04</span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">لماذا يتعثّر في التعلّم؟ نفهم قبل أن نحكم</h2>
+          <p dir="ltr" class="text-sm text-slate-500 font-medium mt-1">Les difficultés d'apprentissage et leurs causes</p>
+        </div>
+        <!-- Methodology Banner -->
+        <div class="bg-navy text-white rounded-xl px-4 py-2.5 text-xs sm:text-sm font-heading font-bold flex items-center gap-2 shadow-sm">
+          <span class="text-teal-400">منهج المحور:</span>
+          <span>نصف ما نلاحظه</span>
+          <span class="text-amber-400">←</span>
+          <span>نفهم لماذا</span>
+          <span class="text-amber-400">←</span>
+          <span>نكيّف</span>
+        </div>
+      </div>
+
+      <!-- 8-Difficulty Interactive Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" id="difficulties-grid">
+        <!-- Populated cleanly via JS -->
+      </div>
+
+      <!-- 3-Column Detailed Panel -->
+      <div id="difficulty-detail-panel" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-4 border-b border-slate-100">
+          <h3 id="diff-title" class="text-xl font-heading font-bold text-navy">1. ضعف التركيز والانتباه</h3>
+          <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">تحليل عصبي — معرفي — بيداغوجي</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Column 1 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <div class="text-xs font-bold text-slate-500 uppercase mb-2">1. ما نراه في القسم</div>
+            <p id="diff-see" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <!-- Column 2 -->
+          <div class="bg-indigo-50/60 border border-indigo-200 rounded-2xl p-5">
+            <div class="text-xs font-bold text-indigo-700 uppercase mb-2">2. لماذا يحدث ذلك؟ (السبب)</div>
+            <p id="diff-why" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <!-- Column 3 -->
+          <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-5">
+            <div class="text-xs font-bold text-teal-800 uppercase mb-2">3. كيف نساعده ونكيّف؟</div>
+            <p id="diff-help" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. STATION 5: INCLUSIVE CLASSROOM (TEACCH, ZONES, EBP, PARTNERSHIP) ==================== -->
+    <section id="station-5" class="scroll-mt-24 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">المحطة 05</span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">من المختبر إلى السبورة: القسم الدامج</h2>
+          <p dir="ltr" class="text-sm text-slate-500 font-medium mt-1">TEACCH, PECS, UDL &amp; Partenariat</p>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          ممارسات مثبتة علمياً بوسائل بسيطة: «قسم يُقرأ بالعين يفيد كل التلاميذ، لا التوحدي وحده.»
+        </p>
+      </div>
+
+      <!-- 5A. Interactive TEACCH Classroom Blueprint -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-heading font-bold text-navy">مُصمّم القسم الدامج وفق التعليم المهيكل <span dir="ltr" class="text-teal-700 font-mono text-base">(TEACCH)</span></h3>
+            <p class="text-sm text-slate-600 mt-1">فعّل الركائز الأربع لتشاهد كيف يتحول القسم العادي إلى فضاء واضح ومقروء بالعين.</p>
+          </div>
+          <!-- Readability Meter -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 min-w-[240px]">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-navy">مؤشر القسم المقروء بالعين</span>
+              <span id="teacch-score" class="text-teal-700">25%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="teacch-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 25%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 4 Toggleable TEACCH Pillars -->
+          <div class="lg:col-span-5 space-y-3">
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-teal-400 cursor-pointer transition-colors">
+              <input type="checkbox" id="teacch-space" checked onchange="updateTeacchMap()" class="mt-1 w-4 h-4 accent-teal-600" />
+              <div>
+                <span class="font-heading font-bold text-sm text-navy block">1. تنظيم الفضاء</span>
+                <span class="text-xs text-slate-600">ركن عمل فردي، ركن جماعي، ركن هدوء، وحدود مكانية واضحة.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-teal-400 cursor-pointer transition-colors">
+              <input type="checkbox" id="teacch-schedule" onchange="updateTeacchMap()" class="mt-1 w-4 h-4 accent-teal-600" />
+              <div>
+                <span class="font-heading font-bold text-sm text-navy block">2. الجدول البصري</span>
+                <span class="text-xs text-slate-600">صور ورموز تبين ما سيحدث اليوم وبأي ترتيب لتقليص القلق.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-teal-400 cursor-pointer transition-colors">
+              <input type="checkbox" id="teacch-system" onchange="updateTeacchMap()" class="mt-1 w-4 h-4 accent-teal-600" />
+              <div>
+                <span class="font-heading font-bold text-sm text-navy block">3. نظام العمل</span>
+                <span class="text-xs text-slate-600">يجيب بصرياً: ماذا أعمل؟ كم؟ متى أنتهي؟ وماذا بعد؟</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-teal-400 cursor-pointer transition-colors">
+              <input type="checkbox" id="teacch-task" onchange="updateTeacchMap()" class="mt-1 w-4 h-4 accent-teal-600" />
+              <div>
+                <span class="font-heading font-bold text-sm text-navy block">4. تنظيم المهمة</span>
+                <span class="text-xs text-slate-600">تعليمات مصوّرة ومواد مرتبة في سلال مرقّمة.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Interactive SVG Floorplan -->
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <svg viewBox="0 0 500 310" class="w-full h-auto" role="img" aria-label="مخطط القسم الدامج وفق TEACCH">
+              <!-- Classroom Outer Walls -->
+              <rect x="10" y="10" width="480" height="290" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" />
+              <!-- Blackboard -->
+              <rect x="160" y="16" width="180" height="16" rx="4" fill="#0F172A" />
+              <text x="250" y="28" text-anchor="middle" class="text-[10px] font-bold fill-white">السبورة</text>
+
+              <!-- Pillar 1: Space Organization Zones -->
+              <g id="svg-teacch-space" class="transition-opacity duration-300">
+                <!-- Group Work Zone -->
+                <rect x="145" y="65" width="210" height="140" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6,4" />
+                <text x="250" y="138" text-anchor="middle" class="text-xs font-bold fill-slate-700">ركن العمل الجماعي</text>
+                <!-- Calm Corner -->
+                <rect x="25" y="185" width="105" height="100" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+                <text x="77" y="232" text-anchor="middle" class="text-xs font-bold fill-teal-900">ركن الهدوء</text>
+                <text x="77" y="248" text-anchor="middle" class="text-[10px] fill-teal-700">(استراحة حسية)</text>
+                <!-- Individual Work Zone -->
+                <rect x="370" y="185" width="105" height="100" rx="12" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2" />
+                <text x="422" y="232" text-anchor="middle" class="text-xs font-bold fill-indigo-900">ركن عمل فردي</text>
+                <text x="422" y="248" text-anchor="middle" class="text-[10px] fill-indigo-700">(هادئ ومركّز)</text>
+              </g>
+
+              <!-- Pillar 2: Visual Schedule -->
+              <g id="svg-teacch-schedule" opacity="0.15" class="transition-opacity duration-300">
+                <rect x="25" y="45" width="105" height="120" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+                <text x="77" y="66" text-anchor="middle" class="text-xs font-bold fill-amber-900">الجدول البصري</text>
+                <rect x="40" y="76" width="75" height="18" rx="4" fill="#FFFFFF" stroke="#F59E0B" />
+                <text x="77" y="88" text-anchor="middle" class="text-[9px] fill-slate-700">1. قراءة مصوّرة</text>
+                <rect x="40" y="100" width="75" height="18" rx="4" fill="#FFFFFF" stroke="#F59E0B" />
+                <text x="77" y="112" text-anchor="middle" class="text-[9px] fill-slate-700">2. رياضيات</text>
+                <rect x="40" y="124" width="75" height="18" rx="4" fill="#FFFFFF" stroke="#F59E0B" />
+                <text x="77" y="136" text-anchor="middle" class="text-[9px] fill-slate-700">3. استراحة</text>
+              </g>
+
+              <!-- Pillar 3: Work System -->
+              <g id="svg-teacch-system" opacity="0.15" class="transition-opacity duration-300">
+                <rect x="370" y="45" width="105" height="120" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="2" />
+                <text x="422" y="66" text-anchor="middle" class="text-xs font-bold fill-cyan-900">نظام العمل</text>
+                <text x="422" y="88" text-anchor="middle" class="text-[10px] fill-cyan-800">• ماذا أعمل؟</text>
+                <text x="422" y="106" text-anchor="middle" class="text-[10px] fill-cyan-800">• كم الكمية؟</text>
+                <text x="422" y="124" text-anchor="middle" class="text-[10px] fill-cyan-800">• متى أنتهي؟</text>
+                <text x="422" y="142" text-anchor="middle" class="text-[10px] fill-cyan-800">• ماذا بعد؟</text>
+              </g>
+
+              <!-- Pillar 4: Task Organization Baskets -->
+              <g id="svg-teacch-task" opacity="0.15" class="transition-opacity duration-300">
+                <rect x="165" y="225" width="170" height="60" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" />
+                <text x="250" y="245" text-anchor="middle" class="text-xs font-bold fill-green-900">تنظيم المهمة (سلال مرقّمة)</text>
+                <rect x="180" y="255" width="40" height="20" rx="4" fill="#BBF7D0" />
+                <text x="200" y="268" text-anchor="middle" class="text-[10px] font-bold fill-green-900">سلة 1</text>
+                <rect x="230" y="255" width="40" height="20" rx="4" fill="#BBF7D0" />
+                <text x="250" y="268" text-anchor="middle" class="text-[10px] font-bold fill-green-900">سلة 2</text>
+                <rect x="280" y="255" width="40" height="20" rx="4" fill="#BBF7D0" />
+                <text x="300" y="268" text-anchor="middle" class="text-[10px] font-bold fill-green-900">انتهيت</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5B. Interactive Zones of Regulation (Kuypers 2011) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-heading font-bold text-navy">مناطق التنظيم الذاتي <span dir="ltr" class="text-sm font-normal text-slate-500">(Zones of Regulation — Kuypers, 2011)</span></h3>
+            <p class="text-sm text-slate-600 mt-1">أربعة ألوان يسمّي بها الطفل حالته الانفعالية. <strong>في الدماغ:</strong> تسمية الانفعال تهدّئ اللوزة الدماغية <span dir="ltr" class="text-xs font-mono">(Lieberman et al., 2007)</span>.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onclick="selectZone('blue')" class="zone-btn p-4 rounded-2xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-100 text-right transition-colors">
+            <span class="w-4 h-4 rounded-full bg-blue-600 inline-block mb-2"></span>
+            <h4 class="font-heading font-bold text-blue-900 text-sm">المنطقة الزرقاء</h4>
+            <p class="text-xs text-blue-800">تعب / حزن / بطء</p>
+          </button>
+          <button type="button" onclick="selectZone('green')" class="zone-btn p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-right transition-colors ring-2 ring-emerald-500">
+            <span class="w-4 h-4 rounded-full bg-emerald-600 inline-block mb-2"></span>
+            <h4 class="font-heading font-bold text-emerald-900 text-sm">المنطقة الخضراء</h4>
+            <p class="text-xs text-emerald-800">هادئ / جاهز للتعلم</p>
+          </button>
+          <button type="button" onclick="selectZone('yellow')" class="zone-btn p-4 rounded-2xl border-2 border-amber-200 bg-amber-50 hover:bg-amber-100 text-right transition-colors">
+            <span class="w-4 h-4 rounded-full bg-amber-500 inline-block mb-2"></span>
+            <h4 class="font-heading font-bold text-amber-900 text-sm">المنطقة الصفراء</h4>
+            <p class="text-xs text-amber-800">توتر / قلق متصاعد</p>
+          </button>
+          <button type="button" onclick="selectZone('red')" class="zone-btn p-4 rounded-2xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 text-right transition-colors">
+            <span class="w-4 h-4 rounded-full bg-rose-600 inline-block mb-2"></span>
+            <h4 class="font-heading font-bold text-rose-900 text-sm">المنطقة الحمراء</h4>
+            <p class="text-xs text-rose-800">غضب / انهيار حسي</p>
+          </button>
+        </div>
+
+        <div id="zone-detail" class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 id="zone-detail-title" class="font-heading font-bold text-emerald-900 text-base mb-1">المنطقة الخضراء: حالة مثالية للتعلم</h4>
+            <p id="zone-detail-desc" class="text-sm text-slate-700">الطفل في حالة توازن حسي وانفعالي، اللوزة الدماغية هادئة والقشرة الجبهية مستعدة للفهم والتركيز.</p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-emerald-200 sm:max-w-xs shrink-0">
+            <span class="text-xs font-bold text-emerald-800 block mb-1">تصرف الأستاذ المقترح:</span>
+            <p id="zone-detail-action" class="text-xs sm:text-sm text-slate-700">تعزيز إيجابي فوري، وتقديم التعلمات الجديدة بتدرج واضح ودعامات بصرية.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5C. Evidence-Based Practices Tabs & Teacher Role -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Tabs -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-lg font-heading font-bold text-navy">ممارسات بيداغوجية مبتكرة ومثبتة علمياً</h3>
+            <p dir="ltr" class="text-xs text-slate-500 font-mono">Steinbrenner et al. (2020) &bull; CAST (2018)</p>
+          </div>
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" onclick="selectEbpTab('pecs', this)" class="ebp-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white">التواصل بالصور (PECS &amp; AAC)</button>
+            <button type="button" onclick="selectEbpTab('interests', this)" class="ebp-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">التعلم بالاهتمامات</button>
+            <button type="button" onclick="selectEbpTab('games', this)" class="ebp-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">الألعاب الجادة</button>
+            <button type="button" onclick="selectEbpTab('robotics', this)" class="ebp-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">الروبوتيك والبرمجة</button>
+          </div>
+          <div id="ebp-content" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5">
+            <h4 id="ebp-title" class="font-heading font-bold text-navy text-base">التواصل بتبادل الصور (PECS) والتواصل البديل الرقمي (AAC)</h4>
+            <p id="ebp-desc" class="text-sm text-slate-700 leading-relaxed">
+              يبادر الطفل بالطلب عبر تسليم بطاقة مصوّرة أو استخدام لوحة إلكترونية تنطق ما يختاره. يستثمر هذا النهج <strong>قوة المعالجة البصرية</strong> لدى التلميذ التوحدي ولا يعيق تطور الكلام، بل غالباً ما يشجعه.
+            </p>
+            <p id="ebp-note" class="text-xs font-semibold text-teal-700">الأساس العصبي: استثمار القوة البصرية لتجاوز صعوبة التعبير اللفظي.</p>
+          </div>
+        </div>
+
+        <!-- Teacher Role & Partnership Card -->
+        <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-400/30 px-3 py-1 rounded-full">أخلاقيات المهنة والشراكة</span>
+            <h3 class="text-lg font-heading font-bold">دور الأستاذ والشراكة المهنية</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-400 font-bold">1.</span>
+                <span><strong>شبكة الملاحظة</strong> <span dir="ltr" class="font-mono text-xs text-teal-300">(grille d'observation)</span>: تدوين سلوكات دقيقة وموضوعية لا أحكاماً عامة.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-400 font-bold">2.</span>
+                <span><strong>المشروع البيداغوجي الفردي</strong> <span dir="ltr" class="font-mono text-xs text-teal-300">(PPI)</span>: أهداف قليلة قابلة للقياس، مع <strong>مقارنة الطفل بنفسه لا بزملائه</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-400 font-bold">3.</span>
+                <span><strong>التعاون المتكامل</strong>: الأسرة + الأستاذ + المختصون + قاعة الموارد للتأهيل والدعم.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="bg-amber-500/15 border border-amber-400/40 rounded-xl p-3.5 text-xs sm:text-sm font-heading font-bold text-amber-300">
+            «دور الأستاذ هو الملاحظة والتوجيه والتعاون، أما التشخيص فمن اختصاص المختصين.»
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. STATION 6: MYTHS VS REALITIES & QUIZ ==================== -->
+    <section id="station-6" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full mb-2">المحطة 06</span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">التوحد بين العلم والخرافة — اختبار الفهم التفاعلي</h2>
+          <p dir="ltr" class="text-sm text-slate-500 font-medium mt-1">Mythes et réalités : ce que dit vraiment la science</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm font-bold text-navy shadow-sm">
+            النتيجة: <span id="quiz-score" class="text-teal-700">0</span> / 5
+          </div>
+          <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition-colors">
+            إعادة التحدي
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="quiz-container" class="space-y-4">
+        <!-- Questions rendered via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 7. SUMMARY & ACTION PLAN ==================== -->
+    <section id="summary" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">خلاصة الرحلة وخطة الغد</span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">الهدف: تكييف البيئة لتناسب الطفل</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          نستطيع تحويل القسم العادي إلى بيئة ملائمة بأربعة أفعال: <strong>نفهم</strong> الطفل بدقة، <strong>نفسّر</strong> صعوباته بالدماغ والمعرفة، <strong>نكيّف</strong> البيئة بوسائل بسيطة، و<strong>نتعاون</strong> مع الأسرة والمختصين.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 3 Key Takeaways -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs flex items-center justify-center">1</span>
+            ثلاث أفكار نحتفظ بها
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li>• التوحد أصل نمائي عصبي وطيف واسع؛ لكل طفل ملف فريد ونقاط قوة.</li>
+            <li>• لكل سلوك أو صعوبة في القسم تفسير عصبي ومعرفي (حمل حسي، حرفية، وظائف تنفيذية).</li>
+            <li>• ما يساعد التلميذ التوحدي (الوضوح البصري والهدوء) يفيد القسم كله.</li>
+          </ul>
+        </div>
+
+        <!-- 2 Actions Checklist -->
+        <div class="bg-teal-50/60 border border-teal-200 rounded-2xl p-5 space-y-3">
+          <h3 class="font-heading font-bold text-teal-900 text-base flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-teal-700 text-white text-xs flex items-center justify-center">2</span>
+            فعلان نجرّبهما غداً
+          </h3>
+          <div class="space-y-3 text-sm text-slate-800">
+            <label class="flex items-start gap-2.5 cursor-pointer bg-white p-3 rounded-xl border border-teal-200">
+              <input type="checkbox" class="action-chk mt-1 w-4 h-4 accent-teal-600" onchange="updateActionMessage()" />
+              <span>أبدأ بإنشاء <strong>جدول يومي مصوّر</strong> وتخصيص <strong>ركن للهدوء</strong> في القسم.</span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer bg-white p-3 rounded-xl border border-teal-200">
+              <input type="checkbox" class="action-chk mt-1 w-4 h-4 accent-teal-600" onchange="updateActionMessage()" />
+              <span>أجعل <strong>اهتمام تلميذي الخاص</strong> مدخلاً تحفيزياً لدرس الغد.</span>
+            </label>
+          </div>
+          <p id="action-status" class="text-xs font-semibold text-teal-800"></p>
+        </div>
+
+        <!-- Reflection Box -->
+        <div class="bg-indigo-50/60 border border-indigo-200 rounded-2xl p-5 space-y-3">
+          <h3 class="font-heading font-bold text-indigo-900 text-base flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">3</span>
+            سؤال نتأمله
+          </h3>
+          <p class="text-sm font-medium text-indigo-950">
+            «ما الذي يمنعني من تطبيق تكييف بسيط غداً، وكيف أتجاوزه؟»
+          </p>
+          <textarea id="reflection-input" rows="3" placeholder="دوّن فكرتك أو خطوتك الأولى هنا..." class="w-full rounded-xl border border-indigo-200 bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button type="button" onclick="saveReflection()" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">حفظ التأمل الشخصي</button>
+          <p id="reflection-saved" class="text-xs text-indigo-700 font-semibold hidden">✓ تم حفظ تأملك بنجاح في هذه الجلسة.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ACADEMIC FOOTER ==================== -->
+  <footer class="bg-navy text-slate-300 mt-16 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row justify-between gap-6 border-b border-slate-800 pb-6">
+        <div>
+          <h4 class="font-heading font-bold text-white text-base mb-1">اضطراب طيف التوحد: من العصبون إلى القسم الدامج</h4>
+          <p class="text-xs text-slate-400">ماستر البيداغوجيا المبتكرة في التعليم الابتدائي — مجزوءة علوم الأعصاب (2026-2027)</p>
+          <p class="text-xs text-teal-400 mt-1">إشراف: ذ. هدى بالمكي &nbsp;|&nbsp; إعداد: أيوب العتبقي، زيد خنوس</p>
+        </div>
+        <div class="max-w-2xl">
+          <h5 class="text-xs font-bold text-white mb-2">أهم المراجع العلمية والتربوية المعتمدة:</h5>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            وزارة التربية الوطنية (2019) البرنامج الوطني للتربية الدامجة؛
+            <span dir="ltr" class="inline-block">Lord et al. (2018); Dunn (1997); Steinbrenner et al. (2020); CAST (2018); Kuypers (2011); Lieberman et al. (2007); Sathe et al. (2017); Schlosser &amp; Wendt (2008); SNRT News (Autisme’Rob).</span>
+          </p>
+        </div>
+      </div>
+      <div class="text-center text-xs text-slate-500">
+        تجربة تعليمية تفاعلية مصممة وفق مبادئ الوضوح البصري والتصميم الشامل للتعلم (UDL).
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // ---------- 1. GLOSSARY PILLS ----------
+    const glossaryData = {
+      problematique: {
+        title: 'الإشكالية (problématique)',
+        text: 'السؤال العلمي والبيداغوجي المركزي الذي يوجّه البحث والدرس، ويربط بين معطيات علوم الأعصاب والممارسة اليومية للأستاذ داخل القسم.'
+      },
+      inclusive: {
+        title: 'التربية الدامجة (éducation inclusive)',
+        text: 'مقاربة تربوية تضمن حق جميع الأطفال، بمن فيهم ذوو اضطراب طيف التوحد، في التعلم داخل الأقسام العادية عبر تكييف البيئة والوسائل والطرائق.'
+      },
+      resources: {
+        title: 'قاعة الموارد (salle de ressources)',
+        text: 'فضاء تربوي داخل المؤسسة التعليمية مخصص للتأهيل والدعم والتقويم، يعمل بتكامل مع القسم العادي والأسرة والمختصين.'
+      }
+    };
+
+    document.querySelectorAll('.glossary-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-term');
+        const info = glossaryData[key];
+        const box = document.getElementById('glossary-display');
+        box.innerHTML = `<strong class="text-teal-300 block mb-1">${info.title}</strong><span>${info.text}</span>`;
+        box.classList.remove('hidden');
+      });
+    });
+
+    // ---------- 2. SPECTRUM RADAR EXPLORER ----------
+    const radarAxes = [
+      { angle: -90 },   // التواصل الاجتماعي
+      { angle: -18 },   // المعالجة الحسية
+      { angle: 54 },    // التنظيم والانتقال
+      { angle: 126 },   // الاهتمامات الخاصة
+      { angle: 198 }    // التعبير اللفظي
+    ];
+
+    const presets = {
+      amine: {
+        values: [55, 80, 65, 95, 80],
+        caption: '<strong>ملف أمين (8 سنوات — دعم 1):</strong> لغة جيدة وشغف عميق بالقطارات، مع حساسية سمعية عالية وحاجة لروتين واضح.'
+      },
+      salma: {
+        values: [60, 95, 75, 70, 65],
+        caption: '<strong>ملف سلمى (حساسية حسية عالية):</strong> قد تخفي صعوباتها بالتقليد، لكنها تعاني بشدة من الضجيج والإضاءة وتحتاج ركن هدوء.'
+      },
+      youssef: {
+        values: [85, 65, 85, 80, 30],
+        caption: '<strong>ملف يوسف (دعم تواصلي):</strong> تعبير لفظي محدود مع قوة بصرية واضحة؛ يستفيد كثيراً من التواصل بالصور (PECS) والجدول البصري.'
+      }
+    };
+
+    function drawRadar(values) {
+      const cx = 180, cy = 160, maxR = 120;
+      const points = [];
+      const dotsGroup = document.getElementById('radar-dots');
+      dotsGroup.innerHTML = '';
+
+      values.forEach((val, idx) => {
+        const rad = (radarAxes[idx].angle * Math.PI) / 180;
+        const r = (val / 100) * maxR;
+        const x = cx + r * Math.cos(rad);
+        const y = cy + r * Math.sin(rad);
+        points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', x.toFixed(1));
+        circle.setAttribute('cy', y.toFixed(1));
+        circle.setAttribute('r', '5');
+        dotsGroup.appendChild(circle);
+      });
+
+      document.getElementById('radar-shape').setAttribute('points', points.join(' '));
+    }
+
+    function updateRadarFromSliders() {
+      const ids = ['social', 'sensory', 'org', 'interest', 'verbal'];
+      const vals = ids.map(id => {
+        const v = parseInt(document.getElementById(`slider-${id}`).value, 10);
+        document.getElementById(`val-${id}`).textContent = `${v}%`;
+        return v;
+      });
+      drawRadar(vals);
+    }
+
+    function applySpectrumPreset(name) {
+      const p = presets[name];
+      const ids = ['social', 'sensory', 'org', 'interest', 'verbal'];
+      p.values.forEach((val, i) => {
+        document.getElementById(`slider-${ids[i]}`).value = val;
+        document.getElementById(`val-${ids[i]}`).textContent = `${val}%`;
+      });
+      drawRadar(p.values);
+      document.getElementById('spectrum-caption').innerHTML = p.caption;
+    }
+
+    // ---------- 3. REFRAME CARDS ----------
+    function toggleReframeCard(btn) {
+      const before = btn.querySelector('.reframe-before');
+      const after = btn.querySelector('.reframe-after');
+      const showingBefore = !before.classList.contains('hidden');
+      if (showingBefore) {
+        before.classList.add('hidden');
+        after.classList.remove('hidden');
+        btn.classList.remove('border-amber-200');
+        btn.classList.add('border-teal-500', 'bg-teal-50/40');
+      } else {
+        after.classList.add('hidden');
+        before.classList.remove('hidden');
+        btn.classList.add('border-amber-200');
+        btn.classList.remove('border-teal-500', 'bg-teal-50/40');
+      }
+    }
+
+    // ---------- 4. CONCEPTUAL BRAIN MAP ----------
+    const brainNodesData = {
+      synapse: {
+        badge: '1. العصبون والمشبك',
+        title: 'اختلال التوازن بين الإثارة والتثبيط',
+        desc: 'ارتفاع نسبة الإثارة العصبية مقارنة بـ«فرامل» التثبيط (نقص إنزيمي GAD65/67 وضعف العصبونات المثبطة) يجعل الشبكات العصبية «صاخبة»، فيصل كل مثير حسي بنفس القوة تقريباً.',
+        classroom: 'أخفض الضجيج والمثيرات البصرية الزائدة قبل أن أطالب التلميذ بالتركيز، لأن دماغه يعالج كل صوت وضوء بقوة متساوية.',
+        ref: 'Ref: Fatemi et al. (2002); Dunn (1997)'
+      },
+      visual: {
+        badge: '2. المعالجة البصرية',
+        title: 'قوة المعالجة البصرية والتمييز الدقيق',
+        desc: 'يُظهر العديد من الأطفال التوحديين تفوقاً في معالجة المعلومات البصرية الثابتة وإدراك الأنماط والتفاصيل مقارنة بالكلام الشفهي العابر.',
+        classroom: 'تبرر هذه القوة فعالية الجداول المصوّرة، البطاقات (PECS)، والخرائط الذهنية لجعل التعلم مرئياً وواضحاً.',
+        ref: 'Ref: Mottron et al. (2006); Mesibov et al. (2004)'
+      },
+      amygdala: {
+        badge: '3. اللوزة الدماغية',
+        title: 'الاستجابة للقلق والتوتر وتنظيم الانفعال',
+        desc: 'تكون اللوزة الدماغية شديدة الاستجابة أمام المفاجآت أو الحمل الحسي، مما يفسر القلق المرتفع والانهيارات عند تغيّر الروتين.',
+        classroom: 'تسمية الانفعال بالكلمات أو الألوان (مناطق التنظيم الذاتي) تهدّئ نشاط اللوزة الدماغية وتمنح الطفل شعوراً بالأمان.',
+        ref: 'Ref: Lieberman et al. (2007); Mazefsky et al. (2013)'
+      },
+      reward: {
+        badge: '4. نظام المكافأة والانتباه',
+        title: 'الاهتمام الخاص كمحرك للدافعية والانتباه',
+        desc: 'ينشّط الاهتمام الخاص نظام المكافأة في الدماغ، مما يطيل مدة الانتباه ويحوّل المهمة المدرسية من عبء إلى نشاط محفّز.',
+        classroom: 'استثمار شغف التلميذ (مثل القطارات أو الديناصورات أو الأرقام) كمدخل لتدريس الرياضيات واللغة.',
+        ref: 'Ref: Murray et al. (2005); CAST (2018)'
+      }
+    };
+
+    function selectBrainNode(key) {
+      const d = brainNodesData[key];
+      document.getElementById('brain-badge').textContent = d.badge;
+      document.getElementById('brain-title').textContent = d.title;
+      document.getElementById('brain-desc').textContent = d.desc;
+      document.getElementById('brain-classroom').textContent = d.classroom;
+      document.getElementById('brain-ref').textContent = d.ref;
+    }
+
+    // ---------- 5. SAFE SENSORY OVERLOAD SIMULATOR ----------
+    function updateSensorySim() {
+      const threshold = parseInt(document.getElementById('sensory-threshold').value, 10); // 1=low, 2=med, 3=high
+      const labels = { 1: 'منخفضة (حساسية عالية)', 2: 'متوسطة', 3: 'مرتفعة' };
+      document.getElementById('threshold-label').textContent = labels[threshold];
+
+      const checked = Array.from(document.querySelectorAll('.stimulus-chk:checked'));
+      const count = checked.length;
+
+      // Calculate non-flashing cognitive load
+      const sensitivityMultiplier = threshold === 1 ? 25 : (threshold === 2 ? 18 : 10);
+      const load = Math.min(100, 10 + count * sensitivityMultiplier);
+
+      document.getElementById('load-percent').textContent = `${load}%`;
+      const bar = document.getElementById('load-bar');
+      bar.style.width = `${load}%`;
+      bar.className = 'h-full transition-all duration-300 ' + (load >= 75 ? 'bg-amber-600' : (load >= 45 ? 'bg-indigo-600' : 'bg-teal-600'));
+
+      // Render non-flashing interference tags
+      const tagsBox = document.getElementById('interference-tags');
+      tagsBox.innerHTML = '';
+      checked.forEach(chk => {
+        const span = document.createElement('span');
+        span.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300';
+        span.textContent = `مثير نشط: ${chk.value}`;
+        tagsBox.appendChild(span);
+      });
+
+      // Apply gentle, safe blur if load is high (strictly NO flashing)
+      const taskBox = document.getElementById('sensory-task-box');
+      taskBox.classList.remove('sensory-blur-1', 'sensory-blur-2', 'sensory-blur-3');
+      if (load >= 85) taskBox.classList.add('sensory-blur-3');
+      else if (load >= 65) taskBox.classList.add('sensory-blur-2');
+      else if (load >= 45) taskBox.classList.add('sensory-blur-1');
+    }
+
+    function applySensoryAdaptation() {
+      document.querySelectorAll('.stimulus-chk').forEach(chk => chk.checked = false);
+      document.getElementById('sensory-threshold').value = 3;
+      updateSensorySim();
+      const fb = document.getElementById('mini-task-feedback');
+      fb.className = 'mt-4 text-xs sm:text-sm font-semibold text-teal-900 bg-teal-50 border border-teal-300 rounded-xl p-3';
+      fb.textContent = '✓ تم تطبيق التكييف البيداغوجي (ركن الهدوء + تقليل المثيرات + تعليمة واضحة): انخفض الحمل الحسي وعاد التركيز بسهولة!';
+    }
+
+    function checkMiniTask(isCorrect) {
+      const fb = document.getElementById('mini-task-feedback');
+      if (isCorrect) {
+        fb.className = 'mt-4 text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-xl p-3';
+        fb.textContent = '✓ أحسنت! اخترت المثلث الصحيح. لاحظ كيف يصبح إنجاز أبسط مهمة أسهل بكثير عند خفض الحمل الحسي.';
+      } else {
+        fb.className = 'mt-4 text-xs sm:text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-xl p-3';
+        fb.textContent = 'حاول مجدداً: ركّز على الشكل ذي الأضلاع الثلاثة. عند ارتفاع الحمل الحسي، يصعب فرز التعليمات.';
+      }
+    }
+
+    // ---------- 6. 8-DIFFICULTY EXPLORER ----------
+    const difficulties = [
+      {
+        title: '1. ضعف التركيز',
+        short: 'لا يلتفت للنداء أو يتشتت بسرعة',
+        see: 'لا يلتفت عند مناداته باسمه، يتشتت بصوت أو ضوء لا ينتبه له غيره، أو ينغمس بعمق في تفصيل واحد ويصعب إخراجه منه.',
+        why: 'حمل حسي ناتج عن ضعف التثبيط، صعوبة «فكّ» الانتباه ونقله، انتباه أحادي البؤرة، وضعف الانتباه المشترك.',
+        help: 'مكان ثابت بعيد عن الباب والنافذة، النداء بالاسم مع إشارة متفق عليها، مهام قصيرة بمؤقت مرئي، واستثمار اهتمامه الخاص مدخلاً للدرس.'
+      },
+      {
+        title: '2. صعوبات الفهم',
+        short: 'فهم حرفي وصعوبة في الضمني',
+        see: 'يفهم الكلام حرفياً (مثل «طار من الفرح»)، يقرأ بطلاقة لكنه يعجز عن الإجابة عن «لماذا؟»، ويتوه في التعليمة الطويلة متعددة الخطوات.',
+        why: 'ضعف التماسك المركزي (التركيز على التفاصيل دون المعنى الكلي)، قصور نظرية العقل لفهم الضمني والمجاز، وضعف الاتصال العصبي البعيد.',
+        help: 'جملة قصيرة وتعليمة واحدة مكتوبة أو مصوّرة، شرح المجاز صراحة وتجنب السخرية، وتقديم الصورة الكلية أولاً عبر خريطة ذهنية.'
+      },
+      {
+        title: '3. التعبير والتواصل',
+        short: 'تأخر الكلام أو صعوبة الحوار',
+        see: 'تأخر في الكلام، ترديد كلام الآخرين (الإيكولاليا)، صعوبة في أخذ الدور في الحوار أو التعبير عن حاجاته عند التوتر.',
+        why: 'اختلافات في شبكات الدماغ الاجتماعي وضعف الانتباه المشترك والتواصل غير اللفظي.',
+        help: 'استخدام التواصل بتبادل الصور (PECS) أو اللوحات الرقمية، الاستجابة الفورية لمبادراته، وتوظيف القصص الاجتماعية.'
+      },
+      {
+        title: '4. التنظيم والانتقال',
+        short: 'صعوبة البدء والإنهاء وتقبّل التغيير',
+        see: 'صعوبة في بدء المهمة أو إنهائها، توتر شديد عند الانتقال المفاجئ من نشاط لآخر أو عند تغيير الأستاذ أو القاعة.',
+        why: 'ضعف الوظائف التنفيذية في القشرة الجبهية (التخطيط، المرونة الذهنية) وصعوبة التنبؤ بالمواقف غير المألوفة.',
+        help: 'جدول يومي مصوّر، مؤقت مرئي، الإعلان المسبق عن أي انتقال، وتقسيم المهمة إلى خطوات صغيرة وواضحة.'
+      },
+      {
+        title: '5. الانفعالات والأزمات',
+        short: 'انهيار، قلق، انسحاب أو رفرفة',
+        see: 'بكاء أو صراخ أو انهيار «بلا سبب ظاهر»، انسحاب أمام المواقف الجديدة، وزيادة الحركات المتكررة (الرفرفة) عند التوتر.',
+        why: 'حمل حسي متراكم، لوزة دماغية شديدة الاستجابة (القلق شائع بنحو 20%)، وصعوبة تسمية الانفعال. الحركات المتكررة وسيلة للتهدئة الذاتية.',
+        help: 'البحث عن «السابق» (ماذا حدث قبل الأزمة؟)، توفير ركن هدوء وبطاقة «أحتاج استراحة»، تسمية الانفعال بالألوان، وعدم العقاب على أزمة حسية.'
+      },
+      {
+        title: '6. الحركة والكتابة',
+        short: 'خط يدوي صعب وبطء وتعب سريع',
+        see: 'خط يدوي غير منتظم، بطء شديد في النقل من السبورة، وتعب سريع في الكتابة والأنشطة الرياضية.',
+        why: 'ضعف التنسيق الحركي المرتبط بالمخيخ وخلايا بوركنجي.',
+        help: 'استخدام قلم سميك، سطور عريضة، تقليص كمية النسخ، والسماح بالكتابة بالحاسوب أو التقييم الشفهي والمصوّر.'
+      },
+      {
+        title: '7. تعميم التعلم',
+        short: 'يتقن المهارة في سياق ويعجز في آخر',
+        see: 'يتقن مهارة حسابية أو لغوية مع أستاذه في ركن معين، ويعجز عن تطبيقها في سياق أو مكان آخر.',
+        why: 'ارتباط التعلم بالتفاصيل الدقيقة للموقف الأول وصعوبة استخراج القاعدة العامة تلقائياً.',
+        help: 'التدريب المقصود على المهارة في أماكن ومع أشخاص ومواد تعليمية متنوعة.'
+      },
+      {
+        title: '8. النوم والتعب',
+        short: 'نوم متقطع ونعاس وتهيّج',
+        see: 'نعاس ملحوظ، تهيّج سريع، وتقلب كبير في مستوى التركيز من يوم إلى آخر.',
+        why: 'اضطرابات النوم شائعة جداً لدى الأطفال ذوي اضطراب طيف التوحد وتؤثر مباشرة على اليقظة والضبط الانفعالي.',
+        help: 'التنسيق المستمر مع الأسرة، وبرمجة المهام المعرفية الصعبة في أوقات اليقظة العالية للطفل.'
+      }
+    ];
+
+    function renderDifficulties() {
+      const grid = document.getElementById('difficulties-grid');
+      grid.innerHTML = '';
+      difficulties.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `diff-card text-right p-4 rounded-2xl border transition-all ${idx === 0 ? 'bg-navy text-white border-navy shadow-md' : 'bg-white text-navy border-slate-200 hover:border-teal-500'}`;
+        btn.innerHTML = `<div class="font-heading font-bold text-sm mb-1">${item.title}</div><div class="text-xs ${idx === 0 ? 'text-slate-300' : 'text-slate-500'}">${item.short}</div>`;
+        btn.onclick = () => selectDifficulty(idx);
+        grid.appendChild(btn);
+      });
+      selectDifficulty(0);
+    }
+
+    function selectDifficulty(idx) {
+      const d = difficulties[idx];
+      document.getElementById('diff-title').textContent = d.title;
+      document.getElementById('diff-see').textContent = d.see;
+      document.getElementById('diff-why').textContent = d.why;
+      document.getElementById('diff-help').textContent = d.help;
+
+      document.querySelectorAll('.diff-card').forEach((card, i) => {
+        if (i === idx) {
+          card.className = 'diff-card text-right p-4 rounded-2xl border transition-all bg-navy text-white border-navy shadow-md';
+          card.querySelector('div:last-child').className = 'text-xs text-slate-300';
+        } else {
+          card.className = 'diff-card text-right p-4 rounded-2xl border transition-all bg-white text-navy border-slate-200 hover:border-teal-500';
+          card.querySelector('div:last-child').className = 'text-xs text-slate-500';
+        }
+      });
+    }
+
+    // ---------- 7. TEACCH CLASSROOM BLUEPRINT ----------
+    function updateTeacchMap() {
+      const pillars = ['space', 'schedule', 'system', 'task'];
+      let activeCount = 0;
+      pillars.forEach(p => {
+        const checked = document.getElementById(`teacch-${p}`).checked;
+        if (checked) activeCount++;
+        const svgGroup = document.getElementById(`svg-teacch-${p}`);
+        svgGroup.setAttribute('opacity', checked ? '1' : '0.12');
+      });
+      const pct = activeCount * 25;
+      document.getElementById('teacch-score').textContent = `${pct}%`;
+      document.getElementById('teacch-bar').style.width = `${pct}%`;
+    }
+
+    // ---------- 8. ZONES OF REGULATION ----------
+    const zonesData = {
+      blue: {
+        bg: 'bg-blue-50/70 border-blue-200',
+        titleClass: 'text-blue-900',
+        title: 'المنطقة الزرقاء: طاقة منخفضة (تعب، حزن، ملل)',
+        desc: 'يكون الطفل بطيئاً أو شارد الذهن أو متعباً (قد يرتبط بقلة النوم أو ضعف التسجيل الحسي).',
+        action: 'استراحة حركية خفيفة، نداء هادئ بالاسم، وتقديم مهمة قصيرة ومحببة لإعادة تنشيط الدافعية.'
+      },
+      green: {
+        bg: 'bg-emerald-50/70 border-emerald-200',
+        titleClass: 'text-emerald-900',
+        title: 'المنطقة الخضراء: حالة مثالية للتعلم',
+        desc: 'الطفل في حالة توازن حسي وانفعالي، اللوزة الدماغية هادئة والقشرة الجبهية مستعدة للفهم والتركيز.',
+        action: 'تعزيز إيجابي فوري، وتقديم التعلمات الجديدة بتدرج واضح ودعامات بصرية.'
+      },
+      yellow: {
+        bg: 'bg-amber-50/70 border-amber-200',
+        titleClass: 'text-amber-900',
+        title: 'المنطقة الصفراء: توتر وقلق متصاعد (إشارة إنذار مبكر)',
+        desc: 'بداية فقدان السيطرة أو ارتفاع الحمل الحسي؛ هنا يكون التدخل الوقائي أكثر فعالية قبل الوصول للانهيار.',
+        action: 'استخدام بطاقة «أحتاج استراحة»، التوجه لركن الهدوء، تخفيف المثيرات، وتسمية الشعور بلطف.'
+      },
+      red: {
+        bg: 'bg-rose-50/70 border-rose-200',
+        titleClass: 'text-rose-900',
+        title: 'المنطقة الحمراء: غضب أو انهيار حسي (فائض طاقة وتوتر)',
+        desc: 'اللوزة الدماغية في ذروة الاستثارة؛ لا يمكن للطفل معالجة الكلام الطويل أو المواعظ في هذه اللحظة.',
+        action: 'ضمان الأمان، تقليل الكلام والضجيج، عدم العقاب، والانتظار بهدوء حتى يستعيد توازنه ثم تحليل «السابق» لاحقاً.'
+      }
+    };
+
+    function selectZone(key) {
+      const z = zonesData[key];
+      const box = document.getElementById('zone-detail');
+      box.className = `rounded-2xl p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${z.bg}`;
+      const titleEl = document.getElementById('zone-detail-title');
+      titleEl.className = `font-heading font-bold text-base mb-1 ${z.titleClass}`;
+      titleEl.textContent = z.title;
+      document.getElementById('zone-detail-desc').textContent = z.desc;
+      document.getElementById('zone-detail-action').textContent = z.action;
+    }
+
+    // ---------- 9. EVIDENCE-BASED PRACTICES TABS ----------
+    const ebpData = {
+      pecs: {
+        title: 'التواصل بتبادل الصور (PECS) والتواصل البديل الرقمي (AAC)',
+        desc: 'يبادر الطفل بالطلب عبر تسليم بطاقة مصوّرة أو استخدام لوحة إلكترونية تنطق ما يختاره. يستثمر هذا النهج قوة المعالجة البصرية لدى التلميذ التوحدي ولا يعيق تطور الكلام، بل غالباً ما يشجعه.',
+        note: 'الأساس العصبي: استثمار القوة البصرية لتجاوز صعوبة التعبير اللفظي (Bondy & Frost, 1994).'
+      },
+      interests: {
+        title: 'التعلم عبر الاهتمامات الخاصة',
+        desc: 'تحويل شغف التلميذ (مثل القطارات، الخرائط، الفضاء) إلى مدخل لتدريس الرياضيات والقراءة، كما في سيناريو «قطار الضرب» مع أمين.',
+        note: 'الأساس العصبي: ينشّط نظام المكافأة في الدماغ ويطيل مدة الانتباه (CAST, 2018).'
+      },
+      games: {
+        title: 'الألعاب الجادة (Serious Games)',
+        desc: 'بيئات رقمية أو تفاعلية تتيح تدريباً آمناً ومتكرراً على المواقف الاجتماعية وفهم الانفعالات دون ضغط أو حرج.',
+        note: 'الأساس العصبي: التكرار في بيئة آمنة دون قلق يقوّي المسارات العصبية للتعلم.'
+      },
+      robotics: {
+        title: 'الروبوتيك والبرمجة — مثال مغربي: «Autisme’Rob» بتطوان',
+        desc: 'مبادرات تربوية تستثمر ميل العديد من التلاميذ للأنظمة المنطقية والبرمجة لاكتشاف مواهبهم وتعزيز التفاعل. (تنبيه علمي: الأدلة حول الروبوتيك ما تزال أولية واعدة — SNRT News).',
+        note: 'الأساس البيداغوجي: منطق الأنظمة الواضحة والمتوقعة يخفض القلق ويحفز الإبداع.'
+      }
+    };
+
+    function selectEbpTab(key, btnEl) {
+      const d = ebpData[key];
+      document.getElementById('ebp-title').textContent = d.title;
+      document.getElementById('ebp-desc').textContent = d.desc;
+      document.getElementById('ebp-note').textContent = d.note;
+
+      document.querySelectorAll('.ebp-tab').forEach(b => {
+        b.className = 'ebp-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      btnEl.className = 'ebp-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white';
+    }
+
+    // ---------- 10. INTERACTIVE QUIZ (STATION 6) ----------
+    const quizQuestions = [
+      {
+        q: '1. «الطفل الذي يغطي أذنيه عند الجرس يعاني غالباً من حمل حسي»',
+        options: ['صح', 'خطأ'],
+        correct: 0,
+        explanation: 'صح: هذا سلوك ناتج عن عتبة حسية منخفضة (حساسية سمعية عالية) ووسيلة للحماية الذاتية، وليس سوء أدب أو عناداً.'
+      },
+      {
+        q: '2. «يكفي سلوك متكرر واحد لتشخيص اضطراب طيف التوحد»',
+        options: ['صح', 'خطأ'],
+        correct: 1,
+        explanation: 'خطأ: يشترط الدليل التشخيصي DSM-5 وجود صعوبات مستمرة في التواصل الاجتماعي بالإضافة إلى عنصرين على الأقل من السلوكيات المقيدة والمتكررة.'
+      },
+      {
+        q: '3. «ثبت علمياً أن الشاشات تسبب اضطراب طيف التوحد»',
+        options: ['صح', 'خطأ'],
+        correct: 1,
+        explanation: 'خطأ: توجد دراسات تشير إلى ارتباط الإفراط في الشاشات بأعراض شبيهة أو تأخر لغوي، لكن لا يوجد دليل علمي يثبت أنها سبب للتوحد ذي الأصل النمائي العصبي والوراثي.'
+      },
+      {
+        q: '4. سيناريو صفي: تلميذ ينهار عند الانتقال المفاجئ من نشاط القراءة إلى الرياضيات. ما التكييف الأنسب وفق منهجية TEACCH؟',
+        options: ['تجاهل الانهيار ومواصلة الدرس', 'اعتماد الجدول البصري مع تنبيه مسبق قبل الانتقال', 'تكليفه بنسخ الدرس لتهدئته'],
+        correct: 1,
+        explanation: 'أحسنت! التنبؤ عبر الجدول البصري والتنبيه المسبق يخفض القلق الناتج عن صعوبة المرونة الذهنية والانتقال.'
+      },
+      {
+        q: '5. سيناريو مهني: لاحظت مؤشرات محتملة للتوحد لدى تلميذ غير مشخّص في قسمك. ما دورك المهني الصحيح؟',
+        options: ['إخبار الأسرة فوراً بأن طفلهم مصاب بالتوحد', 'التوثيق الموضوعي عبر شبكة الملاحظة والتنسيق مع الأسرة والمختصين دون إصدار تشخيص', 'نقل التلميذ خارج القسم العادي'],
+        correct: 1,
+        explanation: 'دقيق تماماً! دور الأستاذ هو الملاحظة المنظمة، التكييف، التوجيه، والتعاون، أما التشخيص فمن اختصاص المختصين حصراً.'
+      }
+    ];
+
+    let answeredSet = new Set();
+    let score = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      answeredSet.clear();
+      score = 0;
+      document.getElementById('quiz-score').textContent = '0';
+
+      quizQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4';
+        card.innerHTML = `
+          <p class="font-heading font-bold text-navy text-sm sm:text-base">${item.q}</p>
+          <div class="flex flex-wrap gap-2.5" id="q-opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" onclick="answerQuiz(${qIdx}, ${oIdx}, this)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-sm font-semibold text-slate-800 transition-colors">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="q-fb-${qIdx}" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerQuiz(qIdx, oIdx, btn) {
+      if (answeredSet.has(qIdx)) return;
+      answeredSet.add(qIdx);
+
+      const item = quizQuestions[qIdx];
+      const isCorrect = oIdx === item.correct;
+      if (isCorrect) score++;
+      document.getElementById('quiz-score').textContent = score;
+
+      const optsBox = document.getElementById(`q-opts-${qIdx}`);
+      optsBox.querySelectorAll('button').forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.correct) {
+          b.className = 'px-4 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-sm font-bold';
+        } else if (i === oIdx && !isCorrect) {
+          b.className = 'px-4 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-sm font-bold';
+        } else {
+          b.className = 'px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm';
+        }
+      });
+
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      fb.classList.remove('hidden');
+      fb.className = `rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}`;
+      fb.innerHTML = `<strong>${isCorrect ? '✓ إجابة صحيحة:' : 'توضيح علمي:'}</strong> ${item.explanation}`;
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+    }
+
+    // ---------- 11. SUMMARY ACTIONS & REFLECTION ----------
+    function updateActionMessage() {
+      const checked = document.querySelectorAll('.action-chk:checked').length;
+      const msg = document.getElementById('action-status');
+      if (checked === 2) msg.textContent = 'رائع! التزمت بخطوتين عمليتين وبسيطتين لدرس الغد.';
+      else if (checked === 1) msg.textContent = 'بداية ممتازة! تكييف بسيط واحد يصنع فرقاً كبيراً.';
+      else msg.textContent = '';
+    }
+
+    function saveReflection() {
+      const val = document.getElementById('reflection-input').value.trim();
+      const saved = document.getElementById('reflection-saved');
+      if (val.length > 0) {
+        saved.textContent = '✓ تم حفظ تأملك بنجاح في هذه الجلسة.';
+        saved.classList.remove('hidden');
+      } else {
+        saved.textContent = 'يرجى كتابة فكرة قصيرة قبل الحفظ.';
+        saved.classList.remove('hidden');
+      }
+    }
+
+    // ---------- 12. SCROLL PROGRESS & ACTIVE NAV ----------
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? Math.min(100, Math.round((window.scrollY / docHeight) * 100)) : 0;
+      document.getElementById('top-progress-bar').style.width = `${scrolled}%`;
+      document.getElementById('progress-percent').textContent = `${scrolled}%`;
+
+      // Highlight active section in sticky nav
+      const sections = ['station-1', 'station-2-3', 'station-4', 'station-5', 'station-6', 'summary'];
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 160) {
+          current = id;
+        }
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-section') === current);
+      });
+    });
+
+    // ---------- INITIALIZE ON LOAD ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      applySpectrumPreset('amine');
+      updateSensorySim();
+      renderDifficulties();
+      updateTeacchMap();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b78" />
+  <title>Plateforme de sensibilisation à l’autisme et de repérage précoce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Noto+Kufi+Arabic:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <div id="app">
+    <header class="topbar">
+      <img src="img/logo white.png" width="15%" />
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+      <nav id="mainNav">
+        <a href="#home" data-view="home" class="nav-link active">Accueil</a>
+        <a href="cours.html" class="nav-link">Cours</a>
+        <a href="#about" data-view="about" class="nav-link">À propos</a>
+        <a href="#screening" data-view="screening" class="nav-link">Repérage</a>
+        <a href="#resources" data-view="resources" class="nav-link">Ressources</a>
+        <a href="#contact" data-view="contact" class="nav-link">Contact</a>
+
+      </nav>
+      <div class="top-actions"><button class="btn btn-orange btn-small" data-view="screening">Commencer le
+          repérage</button></div>
+    </header>
+    <aside class="accessibility-bar" aria-label="Options de confort de lecture">
+      <span>Confort de lecture :</span>
+      <button type="button" id="contrastToggle" aria-pressed="false">Contraste renforcé</button>
+      <button type="button" id="motionToggle" aria-pressed="false">Réduire les animations</button>
+      <button type="button" id="spacingToggle" aria-pressed="false">Espacement du texte</button>
+    </aside>
+
+    <main id="main-content">
+      <section class="view active" id="view-home">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">SENSIBILISATION • COMPRÉHENSION • ACCOMPAGNEMENT PRÉCOCE</span>
+            <h1>Sensibilisation à l’autisme<br><span>et repérage précoce</span></h1>
+            <div class="tagline">Comprendre <i>•</i> Accompagner <i>•</i> Orienter</div>
+            <p class="hero-lead">Ensemble, construisons une société plus inclusive et bienveillante.</p>
+            <p class="muted">Un espace d’information destiné aux familles et aux professionnels pour mieux comprendre le
+              développement et identifier les ressources adaptées.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" data-view="screening">Commencer le repérage <span>→</span></button>
+              <button class="btn btn-outline" data-view="about">Comprendre l’autisme</button>
+            </div>
+            <div class="trust-note"><span class="trust-dot"></span> Toutes les rubriques sont accessibles sans création
+              de compte.</div>
+          </div>
+          <div class="hero-art">
+            <img src="img/P1.png" width="100%" alt="Illustration d’un enfant et d’un ours en peluche" loading="lazy">
+
+            <!-- <div class="puzzle puzzle-one">∞</div>
+            <div class="puzzle puzzle-two">∞</div>
+            <div class="ribbon">∞</div> -->
+            <!-- <div class="hero-illustration">
+              <div class="sun"></div>
+              <div class="child-face">
+                <div class="hair"></div>
+                <div class="eye e1"></div>
+                <div class="eye e2"></div>
+                <div class="smile"></div>
+              </div>
+              <div class="teddy">🧸</div>
+              <div class="hero-caption">Chaque enfant mérite d’être compris.</div>
+            </div> -->
+          </div>
+          <div class="hero-wave"></div>
+        </section>
+
+        <section class="sensory-note" aria-label="Engagement d’accessibilité"><strong>Un espace pensé pour différents
+            besoins sensoriels</strong><span>Navigation prévisible • textes clairs • animations limitées • respect des
+            différents modes de communication</span></section>
+        <section class="section process-section">
+          <div class="section-heading"><span class="eyebrow">UN PARCOURS EN QUATRE ÉTAPES</span>
+            <h2>Notre démarche de repérage</h2>
+            <p>Quatre étapes pour aider les familles à observer le développement et à envisager les démarches adaptées.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-number">1</div>
+              <div class="step-icon">👨‍👩‍👧</div>
+              <h3>Inscription</h3>
+              <p>Espace famille sécurisé pour conserver les résultats. Bientôt disponible.</p>
+            </article>
+            <div class="step-arrow">→</div>
+            <article class="step-card">
+              <div class="step-number">2</div>
+              <div class="step-icon">📋</div>
+              <h3>Questionnaire de repérage</h3>
+              <p>Répondre au questionnaire publié adapté à l’âge : M-CHAT-R, Q-CHAT-10 ou AQ.</p>
+            </article>
+            <div class="step-arrow">→</div>
+            <article class="step-card">
+              <div class="step-number">3</div>
+              <div class="step-icon">🌈</div>
+              <h3>Activités facultatives</h3>
+              <p>Jeux d’observation du jeu, de la communication et de l’imitation. Bientôt disponible.</p>
+            </article>
+            <div class="step-arrow">→</div>
+            <article class="step-card">
+              <div class="step-number">4</div>
+              <div class="step-icon">📊</div>
+              <h3>Synthèse et suites possibles</h3>
+              <p>Score, niveau, conseils et résumé à montrer au médecin. Aucun diagnostic.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section pathways-section">
+          <div class="section-heading"><span class="eyebrow">DES REPÈRES POUR LA SUITE</span>
+            <h2>Quelles suites envisager ?</h2>
+            <p>Les observations peuvent aider à préparer un échange avec un professionnel qualifié.</p>
+          </div>
+          <div class="pathway-grid">
+            <article class="pathway-card pathway-orange">
+              <div class="pathway-head"><span>!</span>
+                <h3>Un avis professionnel peut être utile</h3>
+              </div>
+              <ul>
+                <li>Échanger avec un professionnel qualifié</li>
+                <li>Envisager une évaluation globale du développement</li>
+                <li>Accéder à des informations et à des rencontres de soutien</li>
+              </ul><button class="text-button" data-view="resources">Découvrir les conseils →</button>
+            </article>
+            <article class="pathway-card pathway-green">
+              <div class="pathway-head"><span>✓</span>
+                <h3>Aucun signe d’alerte immédiat relevé</h3>
+              </div>
+              <ul>
+                <li>Découvrir des ressources sur le développement</li>
+                <li>Essayer des activités favorisant le jeu et la communication</li>
+                <li>Poursuivre l’observation du développement</li>
+              </ul><button class="text-button" data-view="resources">Voir les ressources →</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="notice section">
+          <div class="notice-icon">i</div>
+          <div>
+            <h3>Information importante</h3>
+            <p>Cette plateforme est un outil de sensibilisation et d’aide au repérage. Elle <strong>ne permet pas
+                d’établir un diagnostic</strong> ni d’exclure un trouble du spectre de l’autisme (TSA). Elle ne remplace
+              jamais une évaluation par un professionnel qualifié.</p>
+          </div>
+        </section>
+
+        <section class="section resources-preview" id="resources-preview">
+          <div class="section-heading"><span class="eyebrow">S’INFORMER • COMPRENDRE • ACCOMPAGNER</span>
+            <h2>Ressources éducatives</h2>
+            <p>Des informations accessibles et des pistes pratiques à destination des familles.</p>
+          </div>
+          <div class="resource-grid">
+            <article class="resource-card">
+              <div class="resource-art art-puzzle">🌈</div>
+              <h3>Comprendre l’autisme</h3>
+              <p>Une première approche de l’autisme et de la neurodiversité.</p><button data-view="about">En savoir plus
+                →</button>
+            </article>
+            <article class="resource-card">
+              <div class="resource-art art-child">🧸</div>
+              <h3>Observer le développement</h3>
+              <p>Les éléments que les proches peuvent observer au quotidien.</p><button data-view="resources">En savoir
+                plus →</button>
+            </article>
+            <article class="resource-card">
+              <div class="resource-art art-chat">💬</div>
+              <h3>Communication</h3>
+              <p>Des pistes pour soutenir les échanges et la communication.</p><button data-view="resources">En savoir
+                plus →</button>
+            </article>
+            <article class="resource-card">
+              <div class="resource-art art-family">🤝</div>
+              <h3>Accompagnement des familles</h3>
+              <p>Des idées pour créer un environnement familial soutenant.</p><button data-view="resources">En savoir
+                plus →</button>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="view page-view" id="view-about">
+        <div class="page-hero"><span class="eyebrow">À PROPOS DE LA PLATEFORME</span>
+          <h1>La sensibilisation favorise la compréhension.</h1>
+          <p>Notre objectif est de faciliter l’accès à des informations fiables et aux ressources d’accompagnement.</p>
+        </div>
+        <div class="content-grid">
+          <article class="content-card">
+            <h2>Notre mission</h2>
+            <p>Sensibiliser à l’autisme, soutenir l’information des familles et aider les proches à structurer leurs
+              observations pour faciliter le dialogue avec des professionnels qualifiés.</p>
+          </article>
+          <article class="content-card">
+            <h2>Notre approche</h2>
+            <p>Une approche respectueuse, centrée sur la famille, accessible et sans jugement. Chaque enfant est unique
+              et son développement doit être compris dans son contexte.</p>
+          </article>
+          <article class="content-card">
+            <h2>Ce que cette plateforme n’est pas</h2>
+            <p>Il ne s’agit ni d’un service de diagnostic, ni d’un dossier médical, ni d’un substitut à une évaluation
+              clinique. Aucune activité en ligne ne peut confirmer ou exclure à elle seule un diagnostic d’autisme.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view page-view" id="view-resources">
+        <div class="page-hero"><span class="eyebrow">ESPACE D’INFORMATION DES FAMILLES</span>
+          <h1>Des ressources à chaque étape.</h1>
+          <p>Des contenus de sensibilisation pour les parents, tuteurs et proches aidants.</p>
+        </div>
+        <div class="content-grid">
+          <article class="content-card">
+            <div class="large-emoji">🌈</div>
+            <h2>Comprendre l’autisme</h2>
+            <p>L’autisme est une condition neurodéveloppementale qui peut se manifester par des particularités dans la
+              communication et les interactions sociales, ainsi que par des intérêts ou des comportements spécifiques.
+              Chaque personne autiste est différente.</p>
+          </article>
+          <article class="content-card">
+            <div class="large-emoji">👀</div>
+            <h2>Observer le développements</h2>
+            <p>Les proches peuvent noter leurs observations concernant la communication, le jeu, les interactions, les
+              particularités sensorielles et les évolutions. Un professionnel pourra les aider à les comprendre.</p>
+          </article>
+          <article class="content-card">
+            <div class="large-emoji">💬</div>
+            <h2>Communication et relation</h2>
+            <p>S’appuyer sur les intérêts de l’enfant, lui laisser le temps de répondre, employer un langage clair et
+              reconnaître ses différents modes de communication, y compris les gestes et les outils de communication
+              alternative.</p>
+          </article>
+          <article class="content-card">
+            <div class="large-emoji">🤝</div>
+            <h2>Soutien aux parents et aux proches</h2>
+            <p>Se rapprocher de professionnels et de services respectueux. Il n’est pas nécessaire d’attendre un
+              diagnostic pour parler de ses préoccupations.</p>
+          </article>
+          <article class="content-card">
+            <div class="large-emoji">❓</div>
+            <h2>Questions fréquentes</h2>
+            <p><strong>Ce site peut-il diagnostiquer l’autisme ?</strong> Non. Seul un professionnel dûment qualifié
+              peut réaliser une évaluation diagnostique.</p>
+          </article>
+          <article class="content-card">
+            <div class="large-emoji">📚</div>
+            <h2>Ressources professionnelles</h2>
+            <p>Avant d’utiliser un questionnaire de repérage, vérifier sa validation scientifique, sa tranche d’âge, ses
+              consignes d’interprétation et ses conditions de licence.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view page-view" id="view-screening">
+        <div id="dep-root" lang="fr" dir="ltr">
+          <div class="page-hero">
+            <h1 data-t="title"></h1>
+            <p data-t="lead"></p><button class="btn btn-outline btn-small" id="dep-lang" type="button">العربية</button>
+          </div>
+          <div class="warn" role="note"><b data-t="warnT"></b><span data-t="warn"></span></div>
+          <section id="dep-home" class="band">
+            <div class="wrap">
+              <h2 data-t="homeH"></h2>
+              <div class="ages" id="dep-ages"></div>
+              <p class="gap" data-t="gap"></p>
+              <div class="how">
+                <div>
+                  <h3 data-t="h1T"></h3>
+                  <p data-t="h1"></p>
+                </div>
+                <div>
+                  <h3 data-t="h2T"></h3>
+                  <p data-t="h2"></p>
+                </div>
+                <div>
+                  <h3 data-t="h3T"></h3>
+                  <p data-t="h3"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="dep-intro" class="band intro" hidden>
+            <div class="panel">
+              <div class="crumb"><span id="dep-iName"></span><span id="dep-iAge"></span></div>
+              <h2 id="dep-iTitle" style="margin-top:10px"></h2>
+              <ul id="dep-iList"></ul>
+              <div class="field" id="dep-ageField" hidden>
+                <label for="dep-ageM" data-t="ageL"></label>
+                <input id="dep-ageM" type="number" inputmode="numeric" min="12" max="48">
+                <span class="note" id="dep-ageMsg"></span>
+              </div>
+              <div class="nav"><button class="btn btn-outline" data-go="home" data-t="back"></button><button
+                  class="btn btn-primary" id="dep-start" data-t="startB"></button></div>
+            </div>
+          </section>
+
+          <section id="dep-quiz" class="band" hidden>
+            <div class="panel">
+              <div class="crumb"><span id="dep-qName"></span><span id="dep-qCount"></span></div>
+              <div class="bar"><i id="dep-qBar"></i></div>
+              <div class="q">
+                <div class="num" id="dep-qNum"></div>
+                <h2 id="dep-qText"></h2>
+                <p class="ex" id="dep-qEx"></p>
+                <div class="opts" id="dep-qOpts"></div>
+              </div>
+              <div class="nav"><button class="btn btn-outline" id="dep-prev" data-t="prev"></button><button
+                  class="btn btn-outline" data-go="home" data-t="quit"></button></div>
+            </div>
+          </section>
+
+          <section id="dep-result" class="band res" hidden>
+            <div class="panel">
+              <div class="crumb"><span id="dep-rName"></span><span id="dep-rDate"></span></div>
+              <h2 style="margin-top:10px" data-t="resH"></h2>
+              <div id="dep-rParts"></div>
+              <div id="dep-path"></div>
+              <div class="cols">
+                <div class="box">
+                  <h3 data-t="todoT"></h3>
+                  <ul id="dep-rTodo"></ul>
+                </div>
+                <div class="box flag">
+                  <h3 data-t="flagT"></h3>
+                  <div id="dep-rFlags"></div>
+                </div>
+              </div>
+              <p class="note" id="dep-rLimit" style="margin-top:18px"></p>
+              <div class="nav">
+                <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-primary" id="dep-copy"
+                    data-t="copy"></button><span class="copied" id="dep-copyMsg"></span></div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-outline" id="dep-redo"
+                    data-t="redo"></button><button class="btn btn-outline" data-go="home" data-t="other"></button></div>
+              </div>
+              <textarea id="dep-sumBox" hidden readonly></textarea>
+            </div>
+          </section>
+          <div class="band src">
+            <div class="wrap">
+              <h3 data-t="srcT"></h3>
+              <ol>
+                <li data-t="src1"></li>
+                <li data-t="src2"></li>
+                <li data-t="src3"></li>
+                <li data-t="src4"></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="view page-view" id="view-contact">
+        <div class="page-hero"><span class="eyebrow">CONTACT</span>
+          <h1>Nous sommes à votre écoute.</h1>
+          <p>Dans cette démonstration, les coordonnées sont fictives et devront être remplacées par les informations
+            officielles de l’établissement.</p>
+        </div>
+        <section class="team-section" aria-labelledby="team-heading">
+          <h2 id="team-heading">Notre équipe</h2>
+          <div class="team-grid">
+            <article class="team-member">
+              <img src="img/team-member-1.png" alt="Portrait d’un membre de l’équipe du projet" loading="lazy">
+              <p class="team-member-name">EL-ATIKI AYYOUB</p>
+              <p class="team-member-name">a.elatiki@umi.ac.ma</p>
+            </article>
+            <article class="team-member">
+              <img src="img/team-member-2.jpeg" alt="Portrait d’un membre de l’équipe du projet" loading="lazy">
+              <p class="team-member-name">KHANNOUS ZAID</p>
+              <p class="team-member-name">zaidkhannous@gmail.com</p>
+            </article>
+          </div>
+        </section>
+        <!-- <div class="content-card contact-card">
+          <h2>Coordination du projet</h2>
+          <p>Plateforme de sensibilisation à l’autisme et de repérage précoce</p>
+          <p><strong>E-mail :</strong> contact@example.org</p>
+          <p><strong>Établissement :</strong> Ajouter le nom de votre université ou organisme</p>
+        </div> -->
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <!-- <div class="footer-main">
+        <div class="footer-brand">
+          
+          <p>Mieux comprendre. Mieux accompagner. Construire ensemble un avenir inclusif.</p>
+        </div>
+        
+        
+      </div> -->
+      
+      <div class="footer-bottom">
+        <div class="footer-brand"><img src="img/logo white.png" width="15%" /></div>
+        © 2026 Plateforme de sensibilisation à l’autisme et de repérage précoce. Démonstration
+        à visée éducative.<br>
+        ENS-Meknes Master Pédagogie innovante de l'enseignement primaire TA<br>
+        Réalise par : <a href="#" data-view="contact">Equipe de projet</a>
+      </div>
+    </footer>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>
